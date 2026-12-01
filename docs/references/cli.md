@@ -1,5 +1,32 @@
 # CLI Command Reference
 
+## Output and exit codes
+
+Each command writes its messages (progress, success, warnings, errors) to
+stderr. Stdout contains only the data that a script reads: the version,
+the bot token of `create-bot`, the JSON of `list-plugins --format json`,
+the reports of `sync-verify` and `probe-preview-files`.
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | The command succeeded. |
+| `1` | The command failed, completely or partially. |
+| `2` | The arguments are not correct. |
+
+A failure shows one `Error: ...` line. Set `LOGLEVEL=DEBUG` to show more
+logs and the traceback. Set `NO_COLOR=1` to remove the colors. Zou also
+removes them when the output is not a terminal.
+
+These commands exit with code `1` on a failure that earlier versions
+reported with code `0`:
+
+- `is-db-ready`, when the database is not initialized.
+- `sync-verify` and `sync-push-verify`, when the row counts are different
+  or Zou cannot compare the project.
+- `renormalize-movie-preview-files` and `normalize-annotation-times`, when
+  a preview file fails.
+- `sync-with-ldap-server`, when Zou cannot create or update a user.
+
 ## General
 
 ### `version`
