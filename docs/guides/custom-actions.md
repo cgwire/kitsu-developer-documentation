@@ -32,18 +32,35 @@ The Custom Actions configuration page is available in the **Admin** section of t
 
 ## Creating a Custom Action
 
-To create a new Custom Action, click the **Add** button in the Custom Actions page. Each action requires the following configuration:
+Custom actions are listed in the "Custom Actions" page. You need to be an admin to see it in the navigation menu in the Admin section:
+
+![](./images/1.png)
+
+To create a new Custom Action, click the `Add a custom action` button. 
+
+![](./images/2.png)
+
+Each action requires the following configuration:
 
 * **Name** - Human-readable label shown in the Kitsu UI.
-
 * **URL** - Target endpoint that will receive the request.
   Using the same domain as your Kitsu instance is strongly recommended to avoid CORS or authentication issues.
-
 * **Entity Type** - Specifies which entity type the action applies to (e.g. assets, shots). The action will only be available when compatible entities are selected.
-
 * **Use AJAX** - Determines whether the request is sent via AJAX (background request) or as a standard form submission.
 
-Once created, the action appears in the **Run Custom Action** menu in the top action bar. Users can trigger it when they have a valid selection in asset or shot task lists.
+To run the custom action, select entities in the dedicated page. For shots for example, select shots in the global `Shots` page.
+
+In the comment panel, click the `More Actions` icons in the top bar:
+
+![](./images/3.png)
+
+Then click `Run custom action`.
+
+![](./images/4.png)
+
+Finally, select a custom action and click `Run custom action for the selected tasks`.
+
+![](./images/5.png)
 
 ## Request Format
 
