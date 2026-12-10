@@ -779,6 +779,20 @@ values are stored in the `data` dict of the matching tasks.
 | `description` | string | |
 | `person_id` | string (UUID) | |
 
+### Closure
+
+Days off for everyone, such as a public holiday or a summer closure, from
+`date` to `end_date` included. These days are not working days for anyone.
+Every user reads the closures on `/data/closures` and in the user context;
+only an admin writes them. A closure lasts 366 days at most. Without
+`end_date`, a new closure lasts one day.
+
+| Field | Type | Default |
+|---|---|---|
+| `date` | string (date) | |
+| `end_date` | string (date) | `date` |
+| `description` | string | |
+
 ### Budget
 
 | Field | Type | Default |
