@@ -86,8 +86,10 @@ person's global `role` applies. See the
 Mbit/s, of the high and low definition movies encoded for the project's
 previews. A task type linked to the project can override each of them: the
 project lists expose the links as `task_type_links`, a dict keyed by task type
-id with `priority`, `hd_bitrate_compression`, `ld_bitrate_compression` and
-`is_client_visible`. A null bitrate inherits the project value. A bitrate
+id with `priority`, `hd_bitrate_compression`, `ld_bitrate_compression`,
+`is_client_visible` and `task_status_ids`. `task_status_ids` lists the
+[statuses the task type allows](/guides/production-setup#task-statuses-per-task-type)
+in the production, empty when it allows all of them. A null bitrate inherits the project value. A bitrate
 cannot exceed the instance high definition bitrate (28 Mbit/s by default), and
 a low definition bitrate cannot exceed the high definition one it goes with,
 inherited when unset; the API refuses such writes.
@@ -162,7 +164,9 @@ production data — no team, no dates, no tasks, no entities. See the
 | `status_automations` | list of status automation IDs | |
 
 The template's task type links also carry `priority`, the bitrates and
-`is_client_visible` (default `true`), copied to and from projects.
+`is_client_visible` (default `true`), copied to and from projects. The task
+types of a template also list their `task_status_ids`: the statuses available
+for the task type, all the template ones when the list is empty.
 
 Each entry in `metadata_descriptors` has the shape:
 
