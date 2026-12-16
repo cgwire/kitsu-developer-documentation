@@ -221,6 +221,47 @@ gazu.project.add_task_status(project, status)
 ```
 :::
 
+### Task Statuses per Task Type
+
+By default, the tasks of every task type can take all the statuses of the
+production. A production can restrict the statuses of a task type, for
+instance to keep a client approval status off the modeling tasks:
+
+::: code-group
+```python [Python]
+gazu.project.update_task_type_task_statuses(project, modeling, [todo, wip, wfa, done])
+
+# An empty list makes all the statuses of the production available again.
+gazu.project.update_task_type_task_statuses(project, modeling, [])
+```
+```bash [cURL]
+curl -X PUT "$KITSU_URL/api/data/projects/$PROJECT_ID/settings/task-types/$TASK_TYPE_ID/task-statuses" \
+  -H "Authorization: Bearer $KITSU_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"task_status_ids": ["'$TODO_ID'", "'$WIP_ID'"]}'
+```
+:::
+
+The task type and the statuses must be part of the production settings: a
+production that lists no status accepts every studio status. Anything else
+returns a 400 error. You must be a manager of the production. The project dict
+lists the statuses of each task type in `task_type_links`, under
+`task_status_ids`.
+
+The API refuses, with a 400 error, a comment, a comment edit, a comment move
+or a task update that moves a task to a status its task type does not allow.
+This holds for every role, bots and guests of a shared playlist included. A
+task keeps its current status even when its task type no longer allows it,
+and a comment keeps its own status, so an edit of its text is accepted.
+Status automations, the deletion of a comment, which brings back the status of
+the previous one, and the creation of tasks, which uses the default status, are
+not restricted.
+
+Removing a status or a task type from the production settings also removes it
+from these restrictions. A task type left with no status goes back to all the
+statuses of the production. When a production that listed no status starts
+listing its own, each task type keeps only the listed ones.
+
 
 Create tasks:
 

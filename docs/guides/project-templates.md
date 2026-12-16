@@ -132,6 +132,29 @@ gazu.project_template.update_project_template_asset_type_workflow(
 Each asset type returned by `all_asset_types_for_project_template()` lists its
 workflow in `workflow`, empty when the studio one applies.
 
+### Set the statuses of task types
+
+A template can restrict the
+[statuses of a task type](/guides/production-setup#task-statuses-per-task-type).
+The task type and the statuses must be attached to the template first. You
+must be an administrator.
+
+::: code-group
+```python [Python]
+gazu.project_template.update_project_template_task_type_task_statuses(
+    template, modeling, [todo, wip, done]
+)
+
+# An empty list makes all the statuses available again.
+gazu.project_template.update_project_template_task_type_task_statuses(
+    template, modeling, []
+)
+```
+:::
+
+Each task type returned by `all_task_types_for_project_template()` lists its
+statuses in `task_status_ids`, empty when all the statuses are available.
+
 ### Attach status automations
 
 ::: code-group
@@ -212,6 +235,7 @@ The snapshot includes:
 - task status links (with priorities and `roles_for_board`)
 - asset type links
 - asset type workflows
+- statuses of task types
 - status automation links
 - metadata descriptors
 
@@ -270,7 +294,8 @@ Use `apply_project_template()` to add the template's configuration to a
 project that's already created. The strategy is **additive**: existing links
 are preserved, and any duplicate (same task type, status, asset type, etc.)
 is skipped silently. A workflow the project already sets for an asset type is
-kept as it is.
+kept as it is, and so are the statuses the project already sets for a task
+type.
 
 ::: code-group
 ```python [Python]
