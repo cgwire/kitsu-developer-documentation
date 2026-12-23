@@ -253,7 +253,8 @@ Task type links are copied with their priority, their movie bitrates
 `is_client_visible` flag, so a template carries the
 encoding settings of the project it was extracted from and applies them to new
 projects. The client access settings (`is_client_stats_visible`,
-`is_client_task_list_visible`, `is_client_task_panel_visible`) are copied too.
+`is_client_task_list_visible`, `is_client_task_panel_visible`,
+`is_client_playlist_version_change_allowed`) are copied too.
 
 ## Applying a template
 

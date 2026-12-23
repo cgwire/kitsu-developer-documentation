@@ -49,6 +49,7 @@ graph TD
 | `is_client_stats_visible` | bool | `true` |
 | `is_client_task_list_visible` | bool | `true` |
 | `is_client_task_panel_visible` | bool | `true` |
+| `is_client_playlist_version_change_allowed` | bool | `false` |
 | `is_preview_download_allowed` | bool | `false` |
 | `is_set_preview_automated` | bool | `false` |
 | `homepage` | string | `"assets"` |
@@ -103,6 +104,12 @@ written through `GET` and `PUT /data/projects/<project_id>`. When
 `GET /data/projects/<project_id>/episodes/stats` answers `403` to a client of
 the production.
 
+`is_client_playlist_version_change_allowed` says whether the clients of the
+production can switch an entry of a playlist to another version in Kitsu. It
+defaults to `false` (null is treated as `false`). It is a display setting: the
+change of a client is not saved, since only the managers of a production and
+the supervisor who created a playlist can update it.
+
 `is_client_visible` on a task type link says whether clients see that task
 type. It defaults to `true` (null is treated as `true`, i.e. visible to
 clients) and is set with `POST /data/projects/<project_id>/settings/task-types`
@@ -147,6 +154,7 @@ production data — no team, no dates, no tasks, no entities. See the
 | `is_client_stats_visible` | bool | `true` |
 | `is_client_task_list_visible` | bool | `true` |
 | `is_client_task_panel_visible` | bool | `true` |
+| `is_client_playlist_version_change_allowed` | bool | `false` |
 | `is_preview_download_allowed` | bool | `false` |
 | `is_set_preview_automated` | bool | `false` |
 | `is_publish_default_for_artists` | bool | `false` |
