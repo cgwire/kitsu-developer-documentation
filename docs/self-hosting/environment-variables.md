@@ -115,7 +115,7 @@ See [OIDC SSO](/self-hosting/openid-connect-sso) for the full setup guide.
   normalization, since its previews are then the source movies.
 * `CLIENT_CACHE_MAX_AGE` (default: 604800): Seconds browsers may cache
   thumbnails and preview files.
-* `MEDIA_MAX_CONCURRENT_REQUESTS` (default: 0): Picture and movie downloads a
+* `MEDIA_MAX_CONCURRENT_REQUESTS` (default: 20): Picture and movie downloads a
   worker process serves at once; the others wait for a slot, so a burst of
   thumbnails cannot starve the rest of the API. 0 disables the limit.
 * `MEDIA_SLOT_WAIT_TIMEOUT` (default: 30): Seconds a media download waits for
@@ -303,7 +303,7 @@ setup guide.
 
 * `SENTRY_ENABLED` (default: "False"): Send the API errors to Sentry.
 * `SENTRY_DSN` (default: ""): The Sentry DSN of the API.
-* `SENTRY_SR` (default: 1.0): Sample rate of the API performance traces.
+* `SENTRY_SR` (default: 0.1): Sample rate of the API performance traces.
 * `SENTRY_DEBUG_URL` (default: none): Route that raises an error, to check the
   Sentry setup.
 * `SENTRY_KITSU_ENABLED` (default: "False"): Send the Kitsu frontend errors to
