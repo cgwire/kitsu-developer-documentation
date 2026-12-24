@@ -514,9 +514,16 @@ zou uninstall-plugin --id my_plugin
 **Options:**
 
 * `--id`: Plugin ID to uninstall (required).
+* `--force`: Uninstall the plugin even if its migrations cannot be reverted. Its tables stay in the database.
 
 ::: warning
-This removes plugin files and unregisters its migrations. Database tables created by the plugin are not dropped automatically — remove them manually if needed.
+Uninstalling a plugin reverts its database migrations: **its tables and all
+their data are deleted**. Back up the database before you uninstall a plugin
+whose data you want to keep.
+
+If the migrations cannot be reverted, the command stops and changes nothing in
+the plugin files. Add `--force` to uninstall the plugin anyway: its tables then
+stay in the database.
 :::
 
 ### `create-plugin-skeleton`

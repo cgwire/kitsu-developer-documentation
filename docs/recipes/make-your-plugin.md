@@ -612,9 +612,9 @@ To remove a plugin:
 python zou/cli.py uninstall-plugin --id my_plugin
 ```
 
-This calls `pre_uninstall()` and `post_uninstall()` hooks. Database tables
-created by the plugin are **not** dropped automatically — remove them manually
-if needed.
+This calls the `pre_uninstall()` and `post_uninstall()` hooks, and reverts the
+migrations of the plugin: its tables and all their data are deleted. Back up the
+database first if you want to keep them.
 
 ### Update
 
