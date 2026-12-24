@@ -85,7 +85,7 @@ your local system):
 sudo docker pull postgres
 sudo docker run \
     --name postgres \
-    -p 5432:5432 \
+    -p 127.0.0.1:5432:5432 \
     -e POSTGRES_PASSWORD=mysecretpassword \
     -d postgres
 ```
@@ -162,11 +162,19 @@ To run Redis, we recommend using Docker again:
 sudo docker pull redis
 sudo docker run \
     --name redis \
-    -p 6379:6379 \
+    -p 127.0.0.1:6379:6379 \
     -d redis
 ```
 
-Currently, Redis requires no extra configuration. 
+::: warning
+Keep the `127.0.0.1:` prefix of the port. Without it, Docker opens the port on
+all the network interfaces, and Redis has no password by default. A person who
+can write to Redis can run code on your server. The same applies to the Postgres
+and Meilisearch commands of this page.
+
+If Redis runs on another host, set a password in Redis, give it to Zou with
+`KV_PASSWORD`, and let only the Zou hosts reach the port.
+:::
 
 To remove warnings in Redis logs and improve background saving success rate,
 you can add this to `/etc/sysctl.conf`:
@@ -192,7 +200,7 @@ To run Meilisearch, we recommend using Docker again:
 sudo docker pull getmeili/meilisearch:v1.8.3
 sudo docker run -it --rm \
     --name meilisearch \
-    -p 7700:7700 \
+    -p 127.0.0.1:7700:7700 \
     -e MEILI_ENV='development' \
     -e MEILI_MASTER_KEY='meilimasterkey' \
     -v $(pwd)/meili_data:/meili_data \

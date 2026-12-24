@@ -75,6 +75,11 @@ zou uninstall-plugin --id my_plugin
 This calls `pre_uninstall()` and `post_uninstall()` hooks if defined.
 
 ::: warning
-Database tables created by the plugin are **not** dropped automatically during
-uninstall. Remove them manually if needed.
+Uninstalling a plugin reverts its database migrations: **its tables and all
+their data are deleted**. Back up the database before you uninstall a plugin
+whose data you want to keep.
+
+If the migrations cannot be reverted, the command stops and changes nothing in
+the plugin files. Add `--force` to uninstall the plugin anyway: its tables then
+stay in the database.
 :::

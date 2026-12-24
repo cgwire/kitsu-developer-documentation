@@ -238,6 +238,10 @@ export default {
                 link: "/self-hosting/update",
               },
               {
+                text: "Upgrade Notes",
+                link: "/self-hosting/upgrade-notes",
+              },
+              {
                 text: "Environment Variables",
                 link: "/self-hosting/environment-variables",
               },
