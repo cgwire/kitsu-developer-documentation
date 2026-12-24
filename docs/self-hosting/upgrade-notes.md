@@ -6,12 +6,6 @@ follow the [update guide](/self-hosting/update).
 
 ## Zou 1.2.0
 
-::: danger SAML
-In version 1.2.0, the SAML login fails on the instances that use HTTPS. If your
-studio logs in with SAML, stay on version 1.1.10 and wait for the version after
-1.2.0. The other login methods are not affected.
-:::
-
 ### Before the update
 
 * **Check `DOMAIN_PROTOCOL`.** If it is set to `https`, the session cookies are
